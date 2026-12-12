@@ -5,6 +5,7 @@
 - Proyecto (absoluta):
 - Objetivo (máximo 2 frases):
 - Riesgo inicial: bajo | medio | alto — motivo
+- PRD / ADR (opcional): 01-prd.md; 01-adr-001-<slug>.md
 
 ## Stack y verificación
 - Stack:
@@ -13,6 +14,9 @@
 
 ## Criterios de aceptación
 - AC-1 —
+
+## Focos de riesgo (alto)
+- R-1 — tipo (N+1 / bucles anidados / consulta compleja / carga masiva / memoria / concurrencia / seguridad / …) — dónde
 
 ## Fronteras detectadas
 | Carril | Rutas/símbolos | Dependencia |

@@ -2,6 +2,8 @@
 
 Actualiza solo el CTO. Usa IDs y rutas; no copies los reportes.
 
+Estados: `pendiente → dev → review → listo-gate → gate → cerrado`. El gate/QA empieza solo con todos los carriles en `listo-gate` (review APROBADO).
+
 | Carril | Dev | AC | Estado | Última evidencia | Siguiente acción |
 |---|---|---|---|---|---|
 | C1 | | AC-1 | pendiente | — | |
