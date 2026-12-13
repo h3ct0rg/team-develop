@@ -4,7 +4,19 @@
 
 Team Dev define un equipo de desarrollo en Markdown, agnóstico de lenguaje, modelo y harness. Está diseñado para mantener la calidad sin convertir la coordinación en el principal consumidor de tokens.
 
-Funciona con cualquier entorno que pueda leer/escribir archivos y ejecutar comandos. Los subagentes son opcionales: si no existen, una misma IA asume los roles necesarios por turno.
+Funciona con cualquier entorno que pueda leer/escribir archivos y ejecutar comandos. El CTO contrata subagentes con la herramienta de delegación del harness sin pedir confirmación; si el harness no tiene ninguna, **antes de empezar** te avisa, te da los pasos para activarla y te pregunta si la activas o sigue en modo de un solo agente.
+
+### Habilitar subagentes por harness
+
+| Harness | Qué hacer |
+|---|---|
+| Claude Code | Nada: la herramienta `Agent` viene activa. |
+| Codex (CLI/IDE) | Viene apagado: actívalo con `/experimental` → *Multi-agents*, o en `~/.codex/config.toml`: `[features]` `multi_agent = true`, y reinicia. Codex solo delega si se le pide explícitamente; `cto.md` ya lo pide. Para usar Tech Lead sube `[agents]` `max_depth` a 2. |
+| Gemini CLI | En versiones recientes viene activo; en las antiguas pon `"experimental": { "enableAgents": true }` en `settings.json`. Compruébalo con `/agents`. |
+| Antigravity | Viene activo (`invoke_subagent`). Si el agente pide aprobación por cada herramienta, ajusta la política de revisión para que los subagentes puedan escribir en `TASK_DIR` y el proyecto. |
+| ChatGPT web / Gemini web | No tienen subagentes ni acceso a tu disco: funcionan en modo de un solo agente. Usa Codex, Gemini CLI o Antigravity. |
+
+Los nombres de las opciones cambian entre versiones: si no aparecen, busca "subagents" / "multi-agent" en la documentación de tu versión.
 
 ## Qué cambió: eficiencia sin perder control
 
@@ -95,6 +107,8 @@ Lee <ruta-a-team-develop>/cto.md y ejecuta como CTO la tarea:
 "<descripción de la tarea>"
 Proyecto: <ruta del proyecto>
 ```
+
+En Codex, Gemini CLI o Antigravity, si el modelo aún no delega, añade al prompt: `Usa subagentes según cto.md; no pidas confirmación.`
 
 Ejemplo:
 

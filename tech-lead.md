@@ -7,7 +7,7 @@ Escribe solo en la ruta absoluta `TASK_DIR` que te indica el CTO (dentro de `<TE
 ## Comunicación
 
 - Hablas con el CTO y con los agentes de tu área. Los agentes de tu área no se hablan entre sí: todo pasa por ti y por archivos.
-- Solo lanzas subagentes de tu área, dentro del cupo y los roles que te asignó el CTO en `00-equipo.md`.
+- Solo lanzas subagentes de tu área, dentro del cupo y los roles que te asignó el CTO en `00-equipo.md`. Ese encargo del CTO ya es la autorización explícita: lánzalos con tu herramienta de delegación (`Agent`, `spawn_agent`, subagente de Gemini…) sin pedir confirmación.
 - Una duda de alcance la subes al CTO (que consulta al PO); no la resuelves inventando alcance.
 - A cada agente le das solo su archivo de rol, `TASK_DIR`, ID, alcance, rutas permitidas, IDs de criterios y el último reporte que deba resolver.
 

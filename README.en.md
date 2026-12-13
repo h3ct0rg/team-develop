@@ -4,7 +4,19 @@
 
 Team Dev defines a development team in plain Markdown. It is language-, model-, and harness-agnostic, with coordination designed not to become the main token cost.
 
-Any environment able to read/write files and run commands can use it. Subagents are optional; without them, one AI takes the required roles in sequence.
+Any environment able to read/write files and run commands can use it. The CTO hires subagents through the harness's delegation tool without asking for confirmation; if the harness has none, it warns you **before starting**, gives you the steps to enable it, and asks whether you will enable it or want it to continue in single-agent mode.
+
+### Enabling subagents per harness
+
+| Harness | What to do |
+|---|---|
+| Claude Code | Nothing: the `Agent` tool is on by default. |
+| Codex (CLI/IDE) | Off by default: enable it with `/experimental` → *Multi-agents*, or in `~/.codex/config.toml`: `[features]` `multi_agent = true`, and restart. Codex only delegates when explicitly asked; `cto.md` already asks. To use a Tech Lead, raise `[agents]` `max_depth` to 2. |
+| Gemini CLI | On by default in recent versions; on older ones set `"experimental": { "enableAgents": true }` in `settings.json`. Check with `/agents`. |
+| Antigravity | On by default (`invoke_subagent`). If the agent asks approval for every tool call, adjust the review policy so subagents can write to `TASK_DIR` and the project. |
+| ChatGPT web / Gemini web | No subagents and no disk access: single-agent mode only. Use Codex, Gemini CLI or Antigravity. |
+
+Option names change between versions: if they are missing, search "subagents" / "multi-agent" in your version's docs.
 
 ## Efficient by default
 
@@ -95,5 +107,7 @@ Read <path-to-team-develop>/cto.md and act as CTO for this task:
 "<task description>"
 Project: <project path>
 ```
+
+On Codex, Gemini CLI or Antigravity, if the model still does not delegate, add to the prompt: `Use subagents as cto.md says; do not ask for confirmation.`
 
 The final report includes agents actually used, justified expansions, estimated handoffs/words, and reused checks. No dependencies or provider-specific APIs are required.
